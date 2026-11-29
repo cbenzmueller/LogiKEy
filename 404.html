@@ -16,6 +16,9 @@
   // under a custom domain (logikey.org) there is no such prefix.
   p = p.replace(/^\/LogiKEy(?=\/|$)/, "");
   p = p.replace(/^\/+/, "");                       // trim leading slashes
+  // Plain repository paths (e.g. /2026-AAMAS-Data) need GitHub's tree/master/ prefix;
+  // paths already of the form tree/… or blob/… are passed through unchanged.
+  if (p && !/^(tree|blob|raw|commits?)\//.test(p)) p = "tree/master/" + p;
   var target = p ? (REPO + "/" + p + location.search + location.hash) : REPO;
   location.replace(target);
 })();
@@ -36,7 +39,8 @@
     try {
       var REPO = "https://github.com/cbenzmueller/LogiKEy";
       var p = (location.pathname || "/").replace(/^\/LogiKEy(?=\/|$)/, "").replace(/^\/+/, "");
-      document.getElementById("lnk").href = p ? (REPO + "/" + p) : REPO;
+      if (p && !/^(tree|blob|raw|commits?)\//.test(p)) p = "tree/master/" + p;
+      document.getElementById("lnk").href = p ? (REPO + "/" + p + location.search + location.hash) : REPO;
     } catch (e) {}
   </script>
 </body>
