@@ -1,3 +1,4 @@
+(* Luca Pasetto, Luca Redondi, Christoph Benzmüller, Réka Markovich, 2026 *)
 (*<*)
 theory ID_Disagreement
   imports ID_Explanations
@@ -53,14 +54,27 @@ definition weak_spot where
     shared_conclusion U att Con p \<and>
     disagrees_that (remove_argument U a) (remove_att U att a) Con p"
 
-text \<open>The unnumbered antagonist notion on p. 8 is made precise by the
-following explicit convention: removing a present argument turns distal disagreement
-into agreement from a shared explanation. This is a modelling choice for the
-informal passage, not an additional numbered definition in the paper.\<close>
+text \<open>Antagonists (paper Definition ``Antagonist''): removing a present argument
+turns distal disagreement into agreement from a shared explanation.\<close>
 definition antagonist where
   "antagonist U att Con p a \<longleftrightarrow>
     U a \<and> distal_disagreement U att Con p \<and>
     shared_explanation (remove_argument U a) (remove_att U att a) Con p"
+
+text \<open>Locus (paper Definition ``Locus''): the arguments on which the explanations
+of p contained in some preferred extension differ, i.e. the union of these
+explanations minus their intersection. The paper states it for p under distal
+implicit disagreement; the predicate is defined for every framework, and
+\<open>distal_disagreement_locus_nonempty\<close> below shows that it is then nonempty.\<close>
+definition accepted_explanation where
+  "accepted_explanation U att Con p E \<longleftrightarrow>
+    explanation U att Con p E \<and>
+    (\<exists>P. extensions.preferredExt U att P \<and> E \<subseteq> P)"
+
+definition locus where
+  "locus U att Con p x \<longleftrightarrow>
+    (\<exists>E. accepted_explanation U att Con p E \<and> E x) \<and>
+    \<not> (\<forall>E. accepted_explanation U att Con p E \<longrightarrow> E x)"
 
 lemma proximal_imp_distal:
   "proximal_disagreement U att Con p \<Longrightarrow> distal_disagreement U att Con p"
@@ -112,6 +126,70 @@ lemma antagonists_are_not_weak_spots:
   assumes ant: "antagonist U att Con p a"
   shows "\<not> weak_spot U att Con p a"
   by (metis (lifting) agreement_hierarchy antagonist_def assms disagrees_that_def weak_spot_def)
+
+text \<open>In a finite framework that skeptically supports p, every preferred
+extension contains an explanation of p: the extension restricted to U is a
+support, from which a minimal one is extracted.\<close>
+lemma preferred_contains_explanation:
+  assumes fin: "finite {a. U a}"
+    and sc: "shared_conclusion U att Con p"
+    and P: "extensions.preferredExt U att P"
+  shows "\<exists>E. explanation U att Con p E \<and> E \<subseteq> P"
+proof -
+  define P' where "P' = (\<lambda>x. U x \<and> P x)"
+  have P'U: "P' \<subseteq> U" unfolding P'_def by auto
+  have P'P: "P' \<subseteq> P" unfolding P'_def by auto
+  have comp: "extensions.completeExt U att P"
+    using P unfolding extensions.preferredExt_def maximal_rel_def by blast
+  have adm: "extensions.admissibleExt U att P"
+    using comp unfolding extensions.completeExt_def by auto
+  have cf: "extensions.conflictfreeExt U att P'"
+    using adm unfolding extensions.admissibleExt_def extensions.conflictfreeExt_def P'_def
+    by blast
+  have conc: "\<exists>a. P' a \<and> Con a = p"
+    using sc P unfolding shared_conclusion_def proximal_explanation_def P'_def by blast
+  have defd: "\<forall>a. P' a \<longrightarrow> defends_rel U att P' a"
+  proof (intro allI impI)
+    fix a assume "P' a"
+    hence Ua: "U a" and Pa: "P a" unfolding P'_def by auto
+    have "defends_rel U att P a"
+      using adm Ua Pa unfolding extensions.admissibleExt_def by auto
+    thus "defends_rel U att P' a" unfolding defends_rel_def P'_def by auto
+  qed
+  have supp: "explanation_support U att Con p P'"
+    unfolding explanation_support_def using P'U conc cf defd by auto
+  obtain E where "explanation U att Con p E" and "E \<subseteq> P'"
+    using minimal_support_extract[OF fin P'U supp] by blast
+  thus ?thesis using P'P by blast
+qed
+
+text \<open>Under distal disagreement the locus is nonempty (finite frameworks): two
+preferred extensions carry explanations that differ on some argument.\<close>
+lemma distal_disagreement_locus_nonempty:
+  assumes fin: "finite {a. U a}"
+    and dd: "distal_disagreement U att Con p"
+  shows "\<exists>x. locus U att Con p x"
+proof -
+  have sc: "shared_conclusion U att Con p"
+    and nsh: "\<not> shared_explanation U att Con p"
+    using dd unfolding distal_disagreement_def by auto
+  obtain P1 where P1: "extensions.preferredExt U att P1"
+    using preferred_extensions_exist by blast
+  obtain E1 where E1: "explanation U att Con p E1" and E1P1: "E1 \<subseteq> P1"
+    using preferred_contains_explanation[OF fin sc P1] by blast
+  obtain P2 where P2: "extensions.preferredExt U att P2" and notin: "\<not> E1 \<subseteq> P2"
+    using nsh E1 unfolding shared_explanation_def by blast
+  obtain E2 where E2: "explanation U att Con p E2" and E2P2: "E2 \<subseteq> P2"
+    using preferred_contains_explanation[OF fin sc P2] by blast
+  obtain x where x1: "E1 x" and nx2: "\<not> P2 x" using notin by blast
+  have nx: "\<not> E2 x" using nx2 E2P2 by blast
+  have acc1: "accepted_explanation U att Con p E1"
+    unfolding accepted_explanation_def using E1 P1 E1P1 by blast
+  have acc2: "accepted_explanation U att Con p E2"
+    unfolding accepted_explanation_def using E2 P2 E2P2 by blast
+  show ?thesis
+    unfolding locus_def using acc1 acc2 x1 nx by blast
+qed
 
 (*<*)
 end

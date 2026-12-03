@@ -1,5 +1,5 @@
-session Jurix_Implicit_Disagreement = AA_Fixed +
-  options [document = pdf, document_output = "output",
+session Implicit_Disagreement = AA_Fixed +
+  options [document_output = "output",
     timeout = 300, quick_and_dirty = false]
   theories
     ID_Frameworks

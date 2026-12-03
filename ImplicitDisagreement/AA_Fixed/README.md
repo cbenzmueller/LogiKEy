@@ -1,6 +1,6 @@
 # Formalization of Argumentation Frameworks
 
-This development targets Isabelle2025. [CHANGES.md](CHANGES.md) records the corrections to the original formalization; [ANALYSIS.md](ANALYSIS.md) explains the definitions, metatheorems, and examples.
+This development targets Isabelle2025-2. [CHANGES.md](CHANGES.md) records the corrections to the original formalization; [ANALYSIS.md](ANALYSIS.md) explains the definitions, metatheorems, and examples.
 
 In this folder, an encoding of Dung-style abstract argumentation frameworks (AFs) into higher-order logic (HOL)
 (aka. extensional type theory) is presented.
@@ -39,7 +39,7 @@ The main theories use an explicit argument universe. The `simplified/` theories 
 
 ## Building
 
-With Isabelle2025 on `PATH`, run from this directory:
+With Isabelle2025-2 on `PATH`, run from this directory:
 
 ```sh
 isabelle build -D .
@@ -50,6 +50,8 @@ To inspect failed-build diagnostics:
 ```sh
 isabelle build_log -H Error AA_Fixed
 ```
+
+A full build takes about 9 minutes on a laptop. On Windows, Nitpick's only SAT backend is SAT4J; the two ideal-extension queries in `simplified/model-generation.thy` take about a minute each with it and therefore carry an explicit Nitpick `timeout=300` (the default 30 s yields "unknown", which the session-wide `expect=genuine` turns into a build error).
 
 ## Verification
 

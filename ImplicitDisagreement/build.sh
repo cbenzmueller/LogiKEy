@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Jurix_Implicit_Disagreement session and its AFP-style document.
+# Build the Implicit_Disagreement session and its AFP-style document.
 #
 # Usage:            ./build.sh
 # Custom Isabelle:  ISABELLE=/path/to/isabelle ./build.sh
@@ -24,7 +24,33 @@ if [ -z "${ISABELLE:-}" ]; then
   fi
 fi
 
-"$ISABELLE" build -o timeout_scale=3 -d . -d AA_Fixed Jurix_Implicit_Disagreement
+# Isabelle does not ship a LaTeX installation: it calls lualatex from the
+# environment. Build the PDF only when that is available, so that a reviewer
+# without TeX still gets a complete check of every proof (the session options
+# in ROOT deliberately leave "document" unset -- a session option there would
+# override -o on the command line and make LaTeX a hard requirement).
+# No arrays here: under "set -u" bash 3.2 (the /bin/bash of macOS) rejects the
+# expansion of an empty array, which is precisely the no-LaTeX case.
+if "$ISABELLE" env bash -c 'command -v lualatex' >/dev/null 2>&1; then
+  BUILD_DOC=yes
+else
+  BUILD_DOC=no
+  echo "note: lualatex not found; checking the proofs only, no PDF." >&2
+  echo "      Install TeX Live/MacTeX and re-run to also build output/document.pdf." >&2
+  echo >&2
+fi
+
+if [ "$BUILD_DOC" = yes ]; then
+  "$ISABELLE" build -o timeout_scale=3 -o document=pdf \
+    -d . -d AA_Fixed Implicit_Disagreement "$@"
+else
+  "$ISABELLE" build -o timeout_scale=3 \
+    -d . -d AA_Fixed Implicit_Disagreement "$@"
+fi
 
 echo
-echo "OK. Document: $(pwd)/output/document.pdf"
+if [ "$BUILD_DOC" = yes ]; then
+  echo "OK. Document: $(pwd)/output/document.pdf"
+else
+  echo "OK. All proofs checked (no PDF: lualatex was not available)."
+fi

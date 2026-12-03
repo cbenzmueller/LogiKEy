@@ -161,7 +161,11 @@ lemma \<open>findFor' att preferredLab Labs\<close> nitpick[card Arg=4,satisfy,b
 (* comment: we have to disable boxing for nitpick to find the model *)
 
 (* ideal semantics *)
-lemma \<open>findFor' att idealExt Exts\<close> nitpick[card Arg=4,satisfy,box=false,timeout=60] oops (*don't use eval*)
+(* The ideal-extension queries nest three set quantifiers and take about a minute with the
+   pure-Java SAT4J backend (the only Kodkod solver available on Windows). Nitpick's default
+   30 s timeout then reports "unknown", which the inherited expect=genuine turns into a build
+   error, so these queries carry an explicit timeout. *)
+lemma \<open>findFor' att idealExt Exts\<close> nitpick[card Arg=4,satisfy,box=false,timeout=300] oops (*don't use eval*)
 (* This gives us exactly the same (grounded) set predicted in [BG2011] p. 18: {A}*)
 (* The concrete ideal labelling is proved in ideal_labelling above. *)
 
@@ -264,7 +268,8 @@ lemma \<open>findFor' att preferredLab Labs\<close> nitpick[card Arg=4,satisfy, 
 (* comment: we have to disable boxing for nitpick to find the model *)
 
 (*** ideal semantics ***)
-lemma \<open>findFor' att idealExt Exts\<close> nitpick[card Arg=4,satisfy] oops (*don't use eval*)
+(* About a minute with SAT4J; see the note on the ExFig4 ideal query above. *)
+lemma \<open>findFor' att idealExt Exts\<close> nitpick[card Arg=4,satisfy,timeout=300] oops (*don't use eval*)
 (* coincides with the grounded extension (empty) as predicted.*)
 (* The concrete ideal labelling is proved in ideal_labelling above. *)
 

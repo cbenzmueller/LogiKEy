@@ -1,3 +1,4 @@
+(* Luca Pasetto, Luca Redondi, Christoph Benzmüller, Réka Markovich, 2026 *)
 (*<*)
 theory ID_Explanations
   imports ID_Inference
@@ -6,18 +7,36 @@ begin
 
 section \<open>Explanations and shared-explanation inference\<close>
 
-text \<open>Explanation definition, conditions 1 and 2, together with E contained in U.
-The paper does not impose conflict-freeness here, so neither do we. Defence and
-inclusion-minimality are reused from the imported argumentation development.\<close>
+text \<open>Explanation definition, conditions (i) and (ii), together with E contained in U.
+Condition (ii) requires E to be conflict-free and to defend all its arguments;
+defence, conflict-freeness and inclusion-minimality are reused from the imported
+argumentation development.\<close>
 definition explanation_support ::
   "'a Set \<Rightarrow> 'a Rel \<Rightarrow> ('a \<Rightarrow> 'c) \<Rightarrow> 'c \<Rightarrow> 'a Set \<Rightarrow> bool" where
   "explanation_support U att Con p E \<longleftrightarrow>
     E \<subseteq> U \<and> (\<exists>a. E a \<and> Con a = p) \<and>
+    extensions.conflictfreeExt U att E \<and>
     (\<forall>a. E a \<longrightarrow> defends_rel U att E a)"
 
 definition explanation ::
   "'a Set \<Rightarrow> 'a Rel \<Rightarrow> ('a \<Rightarrow> 'c) \<Rightarrow> 'c \<Rightarrow> 'a Set \<Rightarrow> bool" where
   "explanation U att Con p E \<longleftrightarrow> minimal (explanation_support U att Con p) E id"
+
+text \<open>The variant without the conflict-freeness clause is kept only to state what
+the clause changes: nothing on subsets of a conflict-free set, in particular of a
+preferred extension (lemma \<open>explanation_cf_invariant\<close> below), since
+conflict-freeness is closed under subsets; without it a self-attacking argument
+would explain its own conclusion (theory \<open>ID_Examples\<close>).\<close>
+definition explanation_support_nocf ::
+  "'a Set \<Rightarrow> 'a Rel \<Rightarrow> ('a \<Rightarrow> 'c) \<Rightarrow> 'c \<Rightarrow> 'a Set \<Rightarrow> bool" where
+  "explanation_support_nocf U att Con p E \<longleftrightarrow>
+    E \<subseteq> U \<and> (\<exists>a. E a \<and> Con a = p) \<and>
+    (\<forall>a. E a \<longrightarrow> defends_rel U att E a)"
+
+definition explanation_nocf ::
+  "'a Set \<Rightarrow> 'a Rel \<Rightarrow> ('a \<Rightarrow> 'c) \<Rightarrow> 'c \<Rightarrow> 'a Set \<Rightarrow> bool" where
+  "explanation_nocf U att Con p E \<longleftrightarrow>
+    minimal (explanation_support_nocf U att Con p) E id"
 
 text \<open>Shared-explanation inference: one explanation is included in every preferred extension.\<close>
 definition shared_explanation :: "'a Set \<Rightarrow> 'a Rel \<Rightarrow> ('a \<Rightarrow> 'c) \<Rightarrow> 'c \<Rightarrow> bool" where
@@ -38,6 +57,49 @@ lemma explanation_has_support:
   "explanation U att Con p E \<Longrightarrow> explanation_support U att Con p E"
   unfolding explanation_def minimal_def by simp
 
+lemma conflictfree_subset:
+  "extensions.conflictfreeExt U att C \<Longrightarrow> E \<subseteq> C \<Longrightarrow>
+    extensions.conflictfreeExt U att E"
+  unfolding extensions.conflictfreeExt_def by blast
+
+lemma explanation_support_cf_invariant:
+  assumes cf: "extensions.conflictfreeExt U att C" and sub: "E \<subseteq> C"
+  shows "explanation_support U att Con p E \<longleftrightarrow>
+    explanation_support_nocf U att Con p E"
+  using conflictfree_subset[OF cf sub]
+  unfolding explanation_support_def explanation_support_nocf_def by blast
+
+text \<open>On subsets of a conflict-free set the conflict-freeness clause is invisible:
+both notions of explanation coincide there. Shared-explanation inference, the
+correspondence with ideal semantics and the locus only ever look at explanations
+inside preferred extensions, so none of them is affected by the clause.\<close>
+lemma explanation_cf_invariant:
+  assumes cf: "extensions.conflictfreeExt U att C" and sub: "E \<subseteq> C"
+  shows "explanation U att Con p E \<longleftrightarrow> explanation_nocf U att Con p E"
+proof -
+  have eq: "explanation_support U att Con p X \<longleftrightarrow>
+      explanation_support_nocf U att Con p X" if "X \<subseteq> E" for X
+  proof -
+    have "X \<subseteq> C" using that sub by blast
+    thus ?thesis by (rule explanation_support_cf_invariant[OF cf])
+  qed
+  show ?thesis
+    unfolding explanation_def explanation_nocf_def minimal_def id_def
+    using eq by blast
+qed
+
+lemma explanation_admissible:
+  assumes expl: "explanation U att Con p E"
+  shows "extensions.admissibleExt U att E"
+proof -
+  have supp: "explanation_support U att Con p E"
+    by (rule explanation_has_support[OF expl])
+  have cf: "extensions.conflictfreeExt U att E"
+    and defd: "\<forall>a. E a \<longrightarrow> defends_rel U att E a"
+    using supp unfolding explanation_support_def by auto
+  show ?thesis unfolding extensions.admissibleExt_def using cf defd by auto
+qed
+
 lemma explanation_has_conclusion:
   assumes expl: "explanation U att Con p E"
   shows "\<exists>a. E a \<and> proximal_explanation U Con p a"
@@ -50,7 +112,9 @@ lemma shared_explanation_imp_shared_argument:
   using explanation_has_conclusion shared shared_argument_def shared_explanation_def by fastforce
 
 
-text \<open>Proposition 2, and the positive part of Proposition 1.\<close>
+text \<open>The paper's agreement-hierarchy proposition: shared explanation implies
+shared argument, which implies shared conclusion, which implies credulous
+acceptance. None of the converses holds; see theory \<open>ID_Examples\<close>.\<close>
 theorem agreement_hierarchy:
   assumes strong: "shared_explanation U att Con p"
   shows "shared_argument U att Con p \<and> shared_conclusion U att Con p \<and>
@@ -60,7 +124,8 @@ theorem agreement_hierarchy:
 
 lemma explanation_support_induced [simp]:
   "explanation_support U (induced_att att U) Con p E = explanation_support U att Con p E"
-  unfolding explanation_support_def defends_rel_def induced_att_def by blast
+  unfolding explanation_support_def defends_rel_def induced_att_def
+    extensions.conflictfreeExt_def by blast
 
 lemma explanation_induced [simp]:
   "explanation U (induced_att att U) Con p E = explanation U att Con p E"
@@ -73,9 +138,11 @@ lemma shared_explanation_induced [simp]:
 lemma shared_explanation_has_admissible_witness:
   assumes "shared_explanation U att Con p"
   shows "\<exists>E. explanation U att Con p E \<and> extensions.admissibleExt U att E"
-  by (smt (verit) admissibleExt_def agreement_hierarchy assms credulous_conclusion_def
-      explanation_has_support explanation_support_def preferredConflictfree
-      shared_explanation_def)
+proof -
+  from assms obtain E where E: "explanation U att Con p E"
+    unfolding shared_explanation_def by blast
+  from E explanation_admissible[OF E] show ?thesis by blast
+qed
 
 text \<open>Correspondence with ideal semantics. For finite U, shared-explanation
 inference holds exactly when some ideal set contains an argument concluding p,
@@ -173,8 +240,11 @@ proof -
     have "defends_rel U att I a" using adm Ua Ia unfolding admissibleExt_def by auto
     thus "defends_rel U att I' a" unfolding defends_rel_def I'_def by auto
   qed
+  have cf': "extensions.conflictfreeExt U att I'"
+    using adm unfolding extensions.admissibleExt_def extensions.conflictfreeExt_def I'_def
+    by blast
   have supp': "explanation_support U att Con p I'"
-    unfolding explanation_support_def using I'sub conc' defd' by auto
+    unfolding explanation_support_def using I'sub conc' cf' defd' by auto
   obtain E where E: "explanation U att Con p E" and EsubI': "E \<subseteq> I'"
     using minimal_support_extract[OF fin I'sub supp'] by blast
   have IsubPref: "\<forall>P. extensions.preferredExt U att P \<longrightarrow> I \<subseteq>\<^sup>U P"

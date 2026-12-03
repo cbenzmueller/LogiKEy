@@ -1,3 +1,4 @@
+(* Luca Pasetto, Luca Redondi, Christoph Benzmüller, Réka Markovich, 2026 *)
 (*<*)
 theory ID_Inference
   imports ID_Frameworks

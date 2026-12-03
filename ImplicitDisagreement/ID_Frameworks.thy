@@ -1,3 +1,4 @@
+(* Luca Pasetto, Luca Redondi, Christoph Benzmüller, Réka Markovich, 2026 *)
 (*<*)
 theory ID_Frameworks
   imports "AA_Fixed.ext-properties"
@@ -91,8 +92,8 @@ lemma preferred_extensions_exist: "\<exists>E. extensions.preferredExt U att E"
 text \<open>Deletion versus a fresh unattacked attacker (Sakama's counterfactual
 construction): adding an unattacked attacker t of a forces t into and a out of
 every complete extension, and otherwise the extended framework behaves exactly
-like the framework with a deleted. This substantiates the paper's footnote in
-Section 3.\<close>
+like the framework with a deleted. This substantiates the paper's footnote on
+counterfactual reasoning accompanying the weak-spot definition.\<close>
 
 definition fresh_attacker_att :: "'a Rel \<Rightarrow> 'a Set \<Rightarrow> 'a \<Rightarrow> 'a \<Rightarrow> 'a Rel" where
   "fresh_attacker_att att U a t = (\<lambda>x y. induced_att att U x y \<or> (x = t \<and> y = a))"
