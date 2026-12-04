@@ -1,0 +1,49 @@
+import PML.Tests.Basic
+import PML.Tests.Correspondence
+import PML.Tests.Countermodels
+import PML.Tests.EmbeddingCountermodels
+
+/-! # Minimal-shallow basic tests
+
+Source-aligned Lean 4 test wrapper for the corresponding Isabelle/HOL theory.
+
+Every Isabelle theorem proved by `simp`/`blast`/`smt` is a Lean theorem.  The
+correspondence statements `cM`, `cBa/cBb`, `c4a/c4b` are proved in Lean as
+well.  Every Nitpick counterexample
+(`reflexive R ⟶ 4`, modal collapse, the `.3` formula
+`□(□φ ⊃ □ψ) ∨ □(□ψ ⊃ □φ)`, and `◇□φ ⊃ □◇φ`) is an explicit finite
+countermodel stated for the minimal shallow embedding itself (via
+`PML.Tests.EmbeddingCountermodels.RefutedOn`, which covers all three
+embeddings at once).
+
+Each `example := @name` line below elaborates the referenced declaration, so
+the wrapper fails to build if a name disappears; it produces no output.
+-/
+
+namespace PML.CADE.PMLinHOL_shallow_minimal_tests
+
+example := @PML.Tests.Basic.Minimal.H1
+example := @PML.Tests.Basic.Minimal.H2
+example := @PML.Tests.Basic.Minimal.H3
+example := @PML.Tests.Basic.Minimal.MP
+example := @PML.Tests.Basic.Minimal.HCderived1
+example := @PML.Tests.Basic.Minimal.HCderived2
+example := @PML.Tests.Basic.Minimal.HCderived3
+example := @PML.Tests.Basic.Minimal.HCderived4
+example := @PML.Tests.Basic.Minimal.Nec
+example := @PML.Tests.Basic.Minimal.Dist
+example := @PML.Tests.Basic.Minimal.KB
+example := @PML.Tests.Basic.Minimal.K4B
+example := @PML.Tests.Correspondence.Minimal.cM
+example := @PML.Tests.Correspondence.Minimal.cB
+example := @PML.Tests.Correspondence.Minimal.c4
+example := @PML.Tests.EmbeddingCountermodels.RefutedOn
+example := @PML.Tests.EmbeddingCountermodels.refutedOn_of_model
+example := @PML.Tests.EmbeddingCountermodels.ax4_refuted_KT
+example := @PML.Tests.EmbeddingCountermodels.collapse_refuted_K
+example := @PML.Tests.EmbeddingCountermodels.dot3_refuted_S4
+example := @PML.Tests.EmbeddingCountermodels.dot3_refuted_K
+example := @PML.Tests.EmbeddingCountermodels.F2_refuted_K4
+example := @PML.Tests.Countermodels.reflexive_not_transitive_witness
+
+end PML.CADE.PMLinHOL_shallow_minimal_tests

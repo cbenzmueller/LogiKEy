@@ -1,0 +1,87 @@
+chapter PML
+
+(* The original AFP entry, copied unchanged from afp/thys/FaithfulPMLinHOL. *)
+session "FaithfulPMLinHOL" = HOL +
+  options [timeout = 300]
+  theories
+    PMLinHOL_preliminaries
+    PMLinHOL_deep
+    PMLinHOL_shallow
+    PMLinHOL_shallow_minimal
+    PMLinHOL_faithfulness
+    PMLinHOL_deep_tests
+    PMLinHOL_deep_further_tests
+    PMLinHOL_deep_Loeb_tests
+    PMLinHOL_shallow
+    PMLinHOL_shallow_tests
+    PMLinHOL_shallow_further_tests
+    PMLinHOL_shallow_Loeb_tests
+    PMLinHOL_shallow_minimal_tests
+    PMLinHOL_shallow_minimal_further_tests
+    PMLinHOL_shallow_minimal_Loeb_tests
+    PMLinHOL_deep_further_tests_1
+    PMLinHOL_deep_further_tests_2
+    PMLinHOL_shallow_further_tests_1
+    PMLinHOL_shallow_further_tests_2
+    PMLinHOL_shallow_minimal_further_tests_1
+    PMLinHOL_shallow_minimal_further_tests_2
+  document_files
+    "root.bib"
+    "root.tex"
+
+(* The parallel development of PML/Calculus.lean, PML/Soundness.lean, and the
+   completeness modules of the Lean 4 project. *)
+session "FaithfulPMLinHOL_Calculi" in "Calculi" = "FaithfulPMLinHOL" +
+  options [timeout = 300]
+  theories
+    PMLinHOL_poly_semantics
+    PMLinHOL_poly_deep
+    PMLinHOL_poly_shallow
+    PMLinHOL_poly_translations
+    PMLinHOL_poly_faithfulness
+    PMLinHOL_poly_bridge
+    PMLinHOL_poly_calculi
+    PMLinHOL_poly_countermodels
+    PMLinHOL_poly_soundness
+    PMLinHOL_poly_hilbert_lemmas
+    PMLinHOL_poly_substitution
+    PMLinHOL_poly_bisimulation
+    PMLinHOL_poly_zorn
+    PMLinHOL_poly_abstract_consistency
+    PMLinHOL_poly_model_existence
+    PMLinHOL_poly_completeness
+    PMLinHOL_poly_subformulas
+    PMLinHOL_poly_bisimulation_tests
+    PMLinHOL_poly_logic
+    PMLinHOL_poly_transfer
+    PMLinHOL_poly_tableau
+    PMLinHOL_poly_calculi_tests
+    PMLinHOL_poly_completeness_tests
+    PMLinHOL_poly_tableau_tests
+    PMLinHOL_poly_gl_tests
+    PMLinHOL_poly_cube
+    PMLinHOL_poly_cube_tests
+    PMLinHOL_poly_filtration
+    PMLinHOL_poly_finite_model_property
+    PMLinHOL_poly_filtration_tests
+    PMLinHOL_poly_extensions
+    PMLinHOL_poly_compactness
+    PMLinHOL_poly_extensions_tests
+    PMLinHOL_poly_pal
+    PMLinHOL_poly_pal_tests
+    PMLinHOL_poly_sahlqvist
+    PMLinHOL_poly_sahlqvist_tests
+    PMLinHOL_poly_multi
+    PMLinHOL_poly_multi_completeness
+    PMLinHOL_poly_multi_tests
+    PMLinHOL_poly_gl
+  document_files
+    "root.bib"
+    "root.tex"
+
+(* Countermodels for the order of the cube, found by nitpick; kept apart because
+   nitpick calls an external solver.  No Lean counterpart. *)
+session "FaithfulPMLinHOL_Nitpick" in "Nitpick" = "FaithfulPMLinHOL_Calculi" +
+  options [timeout = 300]
+  theories
+    PMLinHOL_nitpick_cube

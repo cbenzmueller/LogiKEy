@@ -1,0 +1,1 @@
+AFP source: ~/GITHUBS/afp/thys/FaithfulPMLinHOL (local checkout, not a git repo), copied 2026-10-07

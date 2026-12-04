@@ -1,0 +1,10 @@
+import PML
+import Lean.LibrarySuggestions.Default
+namespace PML.Deep.Calculus
+open PML.Deep PML.Deep.Formula
+open scoped PML.DeepModal
+universe v
+variable {Atom : Type v} {Ax : Schema Atom} {Γ : Hyps Atom}
+theorem t_dne (φ : Formula Atom) : Γ ⊢[Ax] imp (neg (neg φ)) φ := by
+  grind +suggestions
+end PML.Deep.Calculus

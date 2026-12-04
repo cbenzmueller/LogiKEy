@@ -1,0 +1,6 @@
+name = "pml_embeddings"
+version = "0.1.0"
+defaultTargets = ["PML"]
+
+[[lean_lib]]
+name = "PML"
