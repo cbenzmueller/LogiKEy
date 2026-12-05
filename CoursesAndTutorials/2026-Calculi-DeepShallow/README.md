@@ -1,7 +1,9 @@
 # Sound and Complete Calculi for Deep and Shallow Embeddings of Modal Logics in HOL
 
-Formal development for the paper of the same title by Christoph Benzmüller and
-Luca Pasetto. It extends the material of `../2025-CADE-DeepShallow` with
+Formal development for the paper of the same title.
+Authors: Christoph Benzmüller and Luca Pasetto.
+
+It extends the AFP entry FaithfulPMLinHOL (see also `../2025-CADE-DeepShallow`) with
 Hilbert calculi on the deep embedding of propositional modal logic, soundness,
 model existence for abstract consistency classes, strong completeness for the
 logics of the modal cube and five further logics, cut-free tableau calculi,
