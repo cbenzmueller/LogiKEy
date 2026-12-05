@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Completeness of the deep Hilbert calculi\label{sec:poly_completeness}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Completeness.lean\<close>.

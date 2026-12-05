@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Bisimulation invariance and the Hennessy--Milner theorem\label{sec:poly_bisimulation}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Bisimulation.lean\<close>, polymorphic

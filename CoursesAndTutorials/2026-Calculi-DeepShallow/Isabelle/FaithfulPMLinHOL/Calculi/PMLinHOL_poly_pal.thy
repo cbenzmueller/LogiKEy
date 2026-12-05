@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Public announcement logic: semantics, the maximal shallow embedding,
 reduction\label{sec:poly_pal}\<close>
 

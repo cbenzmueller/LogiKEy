@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Further Sahlqvist logics: S4.3, density and Tr\label{sec:poly_sahlqvist}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Sahlqvist.lean\<close>.

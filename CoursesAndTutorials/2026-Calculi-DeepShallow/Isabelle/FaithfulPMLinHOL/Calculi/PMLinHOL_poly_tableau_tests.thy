@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Tests: the cut-free tableau calculus\label{sec:poly_tableau_tests}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Tests/Tableau.lean\<close>. Closed tableaux

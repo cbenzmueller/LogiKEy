@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Tests: beyond the modal cube\label{sec:poly_extensions_tests}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Tests/Extensions.lean\<close>. The logics

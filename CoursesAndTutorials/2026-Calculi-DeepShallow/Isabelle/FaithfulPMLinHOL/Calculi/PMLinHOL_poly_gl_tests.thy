@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Tests: GL\label{sec:poly_gl_tests}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Tests/GL.lean\<close>. GL is separated from

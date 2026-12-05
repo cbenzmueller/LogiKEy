@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Deep embedding of PML in HOL, polymorphic in the atoms\label{sec:poly_deep}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Deep.lean\<close>.

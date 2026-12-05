@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>A second calculus: cut-free tableaux for K, KT, K4 and S4\label{sec:poly_tableau}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Tableau.lean\<close>.

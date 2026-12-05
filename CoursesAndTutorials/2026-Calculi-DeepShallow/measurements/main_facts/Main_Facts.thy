@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 theory Main_Facts imports Main begin
 ML \<open>
 val thy = \<^theory>;

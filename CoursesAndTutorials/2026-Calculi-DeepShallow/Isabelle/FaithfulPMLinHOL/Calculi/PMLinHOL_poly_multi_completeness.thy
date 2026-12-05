@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Multimodal logic: model existence and completeness\label{sec:poly_multi_completeness}\<close>
 
 text\<open>This theory is the parallel of the two Lean 4 modules \<open>PML/Multi/Completeness.lean\<close> and

@@ -1,3 +1,4 @@
+-- Christoph Benzmüller and Luca Pasetto, 2026
 import PML.Calculus
 import Lean.LibrarySuggestions.Default
 namespace PML.Deep.Calculus

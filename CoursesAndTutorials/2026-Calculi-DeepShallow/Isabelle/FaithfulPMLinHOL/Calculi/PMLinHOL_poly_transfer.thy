@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Transfer between the calculi and the shallow embeddings\label{sec:poly_transfer}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Transfer.lean\<close>, polymorphic

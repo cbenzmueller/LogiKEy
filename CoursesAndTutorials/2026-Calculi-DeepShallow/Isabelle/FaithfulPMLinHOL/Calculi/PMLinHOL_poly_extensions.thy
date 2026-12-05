@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Beyond the modal cube: the schemata G and Alt1\label{sec:poly_extensions}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Extensions.lean\<close>.

@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>The shared countermodel suite, polymorphic in worlds and
   atoms\label{sec:poly_countermodels}\<close>
 

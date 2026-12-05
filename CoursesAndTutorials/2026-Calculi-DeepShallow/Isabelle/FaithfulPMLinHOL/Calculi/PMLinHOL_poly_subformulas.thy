@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Subformulas and finite lists\label{sec:poly_subformulas}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Subformulas.lean\<close>. The Lean module

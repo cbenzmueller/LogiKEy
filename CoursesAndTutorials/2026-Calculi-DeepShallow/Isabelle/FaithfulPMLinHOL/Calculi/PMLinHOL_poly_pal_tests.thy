@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Tests: public announcement logic\label{sec:poly_pal_tests}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Tests/PAL.lean\<close>, polymorphic

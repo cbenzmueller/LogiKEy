@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Filtration\label{sec:poly_filtration}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Filtration.lean\<close>. The finite model

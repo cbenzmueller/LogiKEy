@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Gödel--Löb logic GL\label{sec:poly_gl}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/GL.lean\<close>.

@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>The two compositional translations\label{sec:poly_translations}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Translations.lean\<close>.

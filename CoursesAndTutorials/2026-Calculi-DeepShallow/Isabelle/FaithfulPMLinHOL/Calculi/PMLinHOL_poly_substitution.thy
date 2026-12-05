@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Uniform substitution\label{sec:poly_substitution}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Substitution.lean\<close>, polymorphic

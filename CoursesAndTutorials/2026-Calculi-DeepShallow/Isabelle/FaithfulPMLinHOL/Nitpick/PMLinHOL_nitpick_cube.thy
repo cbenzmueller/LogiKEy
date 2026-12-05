@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Countermodels found by Nitpick\label{sec:nitpick_cube}\<close>
 
 text\<open>This theory has no Lean counterpart: it records what the model finder \<open>nitpick\<close> does for the

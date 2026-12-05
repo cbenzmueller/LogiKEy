@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Zorn's lemma for predicates\label{sec:poly_zorn}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Zorn.lean\<close>. It holds the

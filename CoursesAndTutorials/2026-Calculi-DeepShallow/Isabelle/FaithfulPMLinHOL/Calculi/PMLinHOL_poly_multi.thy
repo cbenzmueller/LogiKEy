@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Multimodal logic: syntax, semantics and the three embeddings\label{sec:poly_multi}\<close>
 
 text\<open>This theory is the parallel of the two Lean 4 modules \<open>PML/Multi/Syntax.lean\<close> and

@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Abstract consistency classes for propositional modal logic\label{sec:poly_acc}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/AbstractConsistency.lean\<close>. It follows

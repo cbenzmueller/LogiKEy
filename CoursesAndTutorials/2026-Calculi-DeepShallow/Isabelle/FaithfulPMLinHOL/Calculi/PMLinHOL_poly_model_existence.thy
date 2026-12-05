@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Model existence\label{sec:poly_model_existence}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/ModelExistence.lean\<close>. Every member of

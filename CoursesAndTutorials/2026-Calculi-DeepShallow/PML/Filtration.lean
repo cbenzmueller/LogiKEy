@@ -1,3 +1,4 @@
+-- Christoph Benzmüller and Luca Pasetto, 2026
 import PML.Subformulas
 import PML.Soundness
 import PML.Cube

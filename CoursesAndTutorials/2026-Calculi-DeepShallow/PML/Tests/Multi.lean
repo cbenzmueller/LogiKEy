@@ -1,3 +1,4 @@
+-- Christoph Benzmüller and Luca Pasetto, 2026
 import PML.Multi.Bridge
 import PML.Tests.Calculus
 import PML.Tests.Sahlqvist

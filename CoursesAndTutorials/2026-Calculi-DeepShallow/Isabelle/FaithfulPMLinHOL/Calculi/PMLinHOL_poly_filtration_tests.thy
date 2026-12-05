@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Tests: subformulas, filtration and the finite model
   property\label{sec:poly_filtration_tests}\<close>
 

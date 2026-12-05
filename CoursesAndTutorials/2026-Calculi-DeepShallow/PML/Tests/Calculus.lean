@@ -1,3 +1,4 @@
+-- Christoph Benzmüller and Luca Pasetto, 2026
 import PML.Soundness
 import PML.HilbertLemmas
 import PML.Tests.Countermodels

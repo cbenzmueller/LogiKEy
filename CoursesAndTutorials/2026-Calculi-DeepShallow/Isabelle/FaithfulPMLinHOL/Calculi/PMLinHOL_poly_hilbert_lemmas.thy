@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Propositional lemmas and local consequence in the Hilbert
 calculi\label{sec:poly_hilbert_lemmas}\<close>
 

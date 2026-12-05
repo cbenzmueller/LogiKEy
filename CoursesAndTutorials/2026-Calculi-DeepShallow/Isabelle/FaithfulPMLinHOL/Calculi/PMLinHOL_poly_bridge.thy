@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Bridge to the published AFP embeddings\label{sec:poly_bridge}\<close>
 
 text\<open>This theory connects the polymorphic layer, \<open>PMLinHOL_poly_semantics\<close> to

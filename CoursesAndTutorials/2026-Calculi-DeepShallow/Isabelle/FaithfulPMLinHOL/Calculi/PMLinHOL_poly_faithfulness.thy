@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Faithfulness of the polymorphic embeddings\label{sec:poly_faithfulness}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Faithfulness.lean\<close>.

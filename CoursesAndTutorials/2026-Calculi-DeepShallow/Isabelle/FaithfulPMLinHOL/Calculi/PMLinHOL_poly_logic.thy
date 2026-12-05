@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Normal modal logics as bundles\label{sec:poly_logic}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Logic.lean\<close>, polymorphic in the

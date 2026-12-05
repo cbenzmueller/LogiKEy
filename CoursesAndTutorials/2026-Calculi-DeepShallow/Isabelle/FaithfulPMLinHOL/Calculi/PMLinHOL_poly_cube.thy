@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>The full modal cube: the schema D\label{sec:poly_cube}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Cube.lean\<close>.

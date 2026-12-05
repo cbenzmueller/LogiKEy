@@ -1,3 +1,4 @@
+(* Christoph Benzmüller and Luca Pasetto, 2026 *)
 section\<open>Soundness of the deep Hilbert calculi\label{sec:poly_soundness}\<close>
 
 text\<open>This theory is the parallel of the Lean 4 module \<open>PML/Soundness.lean\<close>. It relates the calculi
